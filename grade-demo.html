@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Grade Demo</title>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Grade Demo</h1>
+    <p>Enter student names and grades, then compute the results.</p>
+  </header>
+
+  <main>
+    <section id="grade-section">
+      <h2>Students Grades</h2>
+      <p>The form will appear here after you enter the number of students.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="index.html">Back to index</a></p>
+  </footer>
+
+  <script>
+  (function () {
+    let studentCount = null;
+
+    while (studentCount === null || isNaN(studentCount) || studentCount <= 0) {
+      const input = window.prompt("How many students would you like to enter?");
+
+      if (input === null) {
+        alert("You must enter a valid number of students to continue.");
+        continue;
+      }
+
+      studentCount = Number(input);
+    }
+
+    buildGradeForm(studentCount);
+  })();
+
+  function buildGradeForm(studentCount) {
+    const section = document.getElementById("grade-section");
+
+    section.innerHTML = "<h2>Students Grades</h2>";
+
+    const form = document.createElement("form");
+    form.id = "grade-form";
+
+    for (let i = 1; i <= studentCount; i++) {
+      const studentDiv = document.createElement("div");
+      studentDiv.className = "student-row";
+
+      const title = document.createElement("h3");
+      title.textContent = "Student " + i;
+      studentDiv.appendChild(title);
+
+      const nameLabel = document.createElement("label");
+      nameLabel.textContent = "Name: ";
+      const nameInput = document.createElement("input");
+      nameInput.type = "text";
+      nameInput.name = "name" + i;
+      nameInput.required = true;
+      studentDiv.appendChild(nameLabel);
+      studentDiv.appendChild(nameInput);
+      studentDiv.appendChild(document.createElement("br"));
+
+      for (let g = 1; g <= 3; g++) {
+        const gradeLabel = document.createElement("label");
+        gradeLabel.textContent = "Grade " + g + ": ";
+        const gradeInput = document.createElement("input");
+        gradeInput.type = "number";
+        gradeInput.name = "grade" + g + "_student" + i;
+        gradeInput.required = true;
+        gradeInput.min = 0;
+        gradeInput.max = 100;
+        studentDiv.appendChild(gradeLabel);
+        studentDiv.appendChild(gradeInput);
+        studentDiv.appendChild(document.createElement("br"));
+      }
+
+      const hr = document.createElement("hr");
+      studentDiv.appendChild(hr);
+
+      form.appendChild(studentDiv);
+    }
+
+    const computeBtn = document.createElement("button");
+    computeBtn.type = "button";
+    computeBtn.id = "compute-btn";
+    computeBtn.textContent = "Compute Results";
+
+    form.appendChild(computeBtn);
+
+    section.appendChild(form);
+  }
+</script>
+
+</body>
+</html>

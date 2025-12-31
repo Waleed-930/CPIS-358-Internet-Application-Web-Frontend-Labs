@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gallery</title>
+  <link rel="stylesheet" href="Lab 07 Style sheet.css" />
+
+   <script>
+
+    var mainImage = document.getElementById("mainImage");
+    var disableBtn = document.getElementById("disableBtn");
+    var dynamicLink = document.getElementById("dynamicLink");
+    var siteSelect  = document.getElementById("siteSelect");
+    var notesList = document.getElementById("notesList");
+
+    var initialSrc = mainImage.src;
+    var initialW = mainImage.width;
+    var initialH = mainImage.height;
+    var initialLink = dynamicLink.href;
+    var initialText = dynamicLink.textContent;
+    var initialSite = siteSelect.value;
+
+    var changeImages = ["kau.webp", "FCIT.webp"];
+    var changeIndex = 0;
+    var noteCount = 1;
+
+
+    function disableThis() {
+      disableBtn.disabled = true;
+    }
+
+    function resizeImage() {
+      if (mainImage.width === 150) {
+        mainImage.width = 250;
+        mainImage.height = 250;
+      } else {
+        mainImage.width = 150;
+        mainImage.height = 150;
+      }
+    }
+
+    function changeImage() {
+      changeIndex = (changeIndex + 1) % changeImages.length;
+      mainImage.src = changeImages[changeIndex];
+    }
+
+    function thumbSwap(imgElement) {
+      var large = imgElement.getAttribute("data-large");
+      mainImage.src = large;
+    }
+
+    function changeLink() {
+      var option = siteSelect.options[siteSelect.selectedIndex];
+      var url = option.getAttribute("data-url");
+      var txt = option.textContent;
+
+      dynamicLink.href = url;
+      dynamicLink.textContent = "Visit " + txt;
+    }
+
+    function addNote() {
+      var li = document.createElement("li");
+      li.textContent = "Note " + noteCount;
+      notesList.appendChild(li);
+      noteCount++;
+    }
+
+    function addCustomNote() {
+      var txt = prompt("Enter your note text:");
+      if (txt && txt.trim() !== "") {
+        var li = document.createElement("li");
+        li.textContent = txt;
+        notesList.appendChild(li);
+        noteCount++;
+      }
+    }
+
+    function clearNotes() {
+      notesList.innerHTML = "";
+      noteCount = 1;
+    }
+
+    function resetAll() {
+      mainImage.src = initialSrc;
+      mainImage.width = initialW;
+      mainImage.height = initialH;
+
+      disableBtn.disabled = false;
+
+      dynamicLink.href = initialLink;
+      dynamicLink.textContent = initialText;
+
+      siteSelect.value = initialSite;
+
+      notesList.innerHTML = "";
+      noteCount = 1;
+
+      changeIndex = 0;
+    }
+
+  </script>
+
+</head>
+<body>
+
+  <main>
+
+    
+    <section>
+      <h2>Interactive Image</h2>
+
+      <figure>
+        <img id="mainImage" src="kau.webp" width="150" height="150" alt="">
+      </figure>
+
+      <p>Click thumbnails or use buttons.</p>
+
+      <div>
+        <button id="disableBtn" onclick="disableThis()">Disable This Button</button>
+        <button onclick="resizeImage()">Resize Image</button>
+        <button onclick="changeImage()">Change Image</button>
+        <button onclick="resetAll()">Reset</button>
+      </div>
+
+      <div>
+        <img class="thumb"
+             src="kau.webp"
+             data-large="images/kau-logo-1.png"
+             onclick="thumbSwap(this)"
+             width="60" height="60">
+
+        <img class="thumb"
+             src="FCIT.webp"
+             data-large="images/fcit-logo.png"
+             onclick="thumbSwap(this)"
+             width="60" height="60">
+      </div>
+    </section>
+
+
+  
+    <section>
+      <h2>Dynamic Link</h2>
+
+      <p>
+        <a id="dynamicLink" href="https://developer.mozilla.org/" target="_blank">
+          Visit MDN Web Docs
+        </a>
+      </p>
+
+      <p>
+        Choose a site:
+        <select id="siteSelect" onchange="changeLink()">
+          <option value="mdn" data-url="https://developer.mozilla.org/">MDN Web Docs</option>
+          <option value="google" data-url="https://www.google.com/">Google</option>
+          <option value="youtube" data-url="https://www.youtube.com/">YouTube</option>
+          <option value="kau" data-url="https://kau.edu.sa/">King Abdulaziz University</option>
+        </select>
+      </p>
+    </section>
+
+
+   
+    <section>
+      <h2>Add Notes (Append Child)</h2>
+
+      <div>
+        <button onclick="addNote()">Add Note</button>
+        <button onclick="addCustomNote()">Add Custom Note (prompt)</button>
+        <button onclick="clearNotes()">Clear Notes</button>
+      </div>
+
+      <ul id="notesList"></ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><a href="index.html">Back to index</a></p>
+  </footer>
+
+ 
+</body>
+</html>

@@ -1,0 +1,53 @@
+/* style.css  ← external stylesheet */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f8f8f8;
+  color: #333;
+  margin: 0;
+}
+
+/* العنوان داخل البوكس */
+.header-box {
+  background-color: #fbf4d3;
+  border-top: 3px dashed #7d6b6b;
+  border-bottom: 3px dashed #7d6b6b;
+  padding: 15px 20px;
+}
+
+/* كل sections */
+section {
+  padding: 20px;
+}
+
+/* سكشن المشاريع */
+.projects {
+  background-color: #f5f5f5;
+}
+
+/* سكشن about */
+.about {
+  background-color: #fdf0c9;
+}
+
+/* الروابط */
+a {
+  color: #1a73e8;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+ .link-box {
+    padding: 8px 14px;
+    background-color: #dce7f9;
+    border: 2px dashed #7d6b6b;
+    border-radius: 6px;
+    color: #1a4a7a;
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 10px;
+  }
+
+  
